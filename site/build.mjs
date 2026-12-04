@@ -18,7 +18,7 @@ const keep = (src) => {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const f of readdirSync(SITE)) {
-  if (/\.html$/.test(f) || ['site.css', 'favicon.svg', 'share.jpg', 'img', 'cv', 'assets'].includes(f)) {
+  if ((/\.html$/.test(f) && f !== 'credits.html') || ['site.css', 'favicon.svg', 'share.jpg', 'img', 'cv', 'assets'].includes(f)) {
     cpSync(join(SITE, f), join(OUT, f), { recursive: true, filter: keep });
   }
 }
