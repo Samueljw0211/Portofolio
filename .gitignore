@@ -23,3 +23,12 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# site checks and the kit's unused libraries
+site/shots
+site/.taste-skill/chrome-check
+site/.taste-skill/consistency*
+site/assets/photos
+site/assets/objects
+site/assets/scenes
+site/assets/backgrounds

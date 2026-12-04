@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "service",
+ "category": "UI/UX design and iOS development",
+ "primary": "Email Samuel",
+ "rounds": 3,
+ "start": "2026-12-04T05:00:48.834Z",
+ "by": "gate.mjs --start"
+}

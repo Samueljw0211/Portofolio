@@ -1,0 +1,54 @@
+{
+ "palettes": [
+  "rose-grey-green"
+ ],
+ "types": [
+  "hanken"
+ ],
+ "dealt": [
+  "hanken",
+  "literata",
+  "schibsted"
+ ],
+ "moments": [
+  {
+   "id": "word-highlight",
+   "at": "2026-12-04T05:00:56.182Z",
+   "seed": "b9df3893"
+  },
+  {
+   "id": "picture-develops",
+   "at": "2026-12-04T05:00:56.182Z",
+   "seed": "b9df3893"
+  }
+ ],
+ "photos": [
+  {
+   "trade": "cafe",
+   "draft": true,
+   "lead": "m147143963",
+   "ids": [
+    "m147143963",
+    "m187311853",
+    "m62054123",
+    "m61716670",
+    "m61713362",
+    "m61713103",
+    "m28989985",
+    "m147143898",
+    "m147143894"
+   ],
+   "sections": [
+    "hero",
+    "coffee",
+    "beans",
+    "bar",
+    "hands",
+    "coffee",
+    "beans"
+   ],
+   "seed": "kwdrf1",
+   "at": "2026-12-04T05:01:17.548Z"
+  }
+ ]
+}
