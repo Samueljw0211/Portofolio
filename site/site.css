@@ -1,0 +1,12 @@
+/* page CSS: only what the kit lacks. Tool tiles: a real icon, the name, one line. */
+.tools { list-style: none; margin: 0; padding: 0; }
+.tool { min-height: 200px; align-content: start; display: grid; grid-template-columns: 40px 1fr; column-gap: var(--s-4); row-gap: var(--s-2); align-items: center; }
+.tool__icon { width: 40px; height: 40px; }
+@media (min-width: 640px) and (max-width: 1279px) { .tool.span-3 { grid-column: span 6; min-height: 280px; } }
+@media (max-width: 639px) { .tool { min-height: 0; } }
+.tool__name { font-size: var(--t-card); font-weight: 500; }
+.tool p { grid-column: 1 / -1; margin: 0; }
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+a.rows__name { color: inherit; }
+/* at 320 the full name, the main button and the menu button don't fit one bar: the first name stays */
+@media (max-width: 359px) { .nav__last { display: none; } }
