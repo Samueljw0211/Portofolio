@@ -133,7 +133,7 @@ function footer({ h2, line, photo, alt, pos = '50% 50%' }) {
         <div><h2 id="close-h">${h2}</h2><p class="t-lead">${line}</p></div>
         <a class="btn btn--primary" href="${EMAIL}">${MAIN}${ARROW}</a>
       </div>
-      <div class="close__media"><img src="${photo}" alt="${alt}" loading="lazy" style="--pos: ${pos}" data-source="library" data-subject="coffee"></div>
+      <div class="close__media"><img src="${photo}" alt="${alt}" loading="lazy" style="--pos: ${pos}" data-source="client" data-subject="work"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -148,7 +148,6 @@ function footer({ h2, line, photo, alt, pos = '50% 50%' }) {
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Samuel Jeremy Winoto</span>
-        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
       </div>
     </div>
   </div>
@@ -200,10 +199,10 @@ page({
   title: 'Samuel Winoto: iOS developer and UX designer in Tangerang',
   desc: 'Portfolio of Samuel Jeremy Winoto, an Apple Developer Academy intern and BINUS computer science student who researches, designs in Figma and builds in SwiftUI.',
   plan: `type: service (a designer and developer is hired). site-kind other.
-     deal: hero photo (coffee roast stand-in, words on its dark calm right side), nav nav-split, close close-photo,
+     deal: hero photo (his own work screens), nav nav-split, close close-photo,
      footer footer-dark, rhythm space, buttons block, mark stack; palette rose-grey-green (warm stone ground and a
-     coffee-plant green: the cafe trade's palette for a coffee-loving designer); type hanken.
-     moments: picture-develops (#about, the portrait), word-highlight (#coffee, the statement)`,
+     green accent); type hanken.
+     moments: picture-develops (#about, the portrait), word-highlight (#approach, the statement)`,
   moments: ['picture-develops', 'word-highlight'],
   diagram: true,
   css: `#about .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: 100%; }
@@ -214,7 +213,7 @@ page({
 @media (min-width: 640px) and (max-width: 1023px) { #work, #tools { --h: 2; } #about .develop { aspect-ratio: 2 / 1; } }
 @media (max-width: 639px) { #work .panel { --p-h: 320px; } #work, #tools, #about { --hm: 2; } }`,
   body: `<section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-    <picture class="hero__bg" data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-m147143898-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-m147143898-2400.webp" srcset="assets/img/photo-m147143898-1200.webp 1200w, assets/img/photo-m147143898-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="A steel sample trier held out of a coffee roaster, holding a few freshly roasted beans" fetchpriority="high" decoding="async" data-source="library-057" data-subject="roast" style="--ly-pos: 30% 50%; object-position: 30% 50%"></picture>
+    <picture class="hero__bg" data-phone-fill><source media="(max-width: 639px)" srcset="img/work/home-hero-780x975.webp 780w" sizes="100vw"><img src="img/work/home-hero-2400.webp" srcset="img/work/home-hero-1200.webp 1200w, img/work/home-hero-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="Four iPhone screens Samuel designed: Hora’s Focus Hearing and Hearing All, and the recipe app’s home and croissant recipe" fetchpriority="high" decoding="async" data-source="client" data-subject="work" style="--ly-pos: 70% 50%; object-position: 70% 50%"></picture>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">iOS developer and UX designer</h1>
@@ -288,13 +287,13 @@ page({
     </div></div>
   </section>
 
-  <section class="section statement" id="coffee" data-moment="word-highlight" aria-label="Coffee">
+  <section class="section statement" id="approach" data-moment="word-highlight" aria-label="How I work">
     <div class="wrap">
-      <p class="t-label">Off the clock</p>
-      <p class="mo-wh__text">When I’m not in Figma or Xcode, I’m making coffee. Brewing and design reward the same habit: change one thing, taste the result, and keep going until it works for the person <strong>holding the cup</strong>.</p>
+      <p class="t-label">How I work</p>
+      <p class="mo-wh__text">I design a screen in Figma, build it in SwiftUI, and put it in front of real people. Then I change one thing, test it again, and keep going until it works for the person <strong>holding the phone</strong>.</p>
     </div>
   </section>`,
-  close: { h2: 'Email Samuel about a role', line: 'Internships and projects in UI/UX design or iOS development.', photo: 'assets/img/photo-m187311853-1200.webp', alt: "A barista's hands tamping ground coffee in a portafilter beside an espresso machine", pos: '58% 50%' },
+  close: { h2: 'Email Samuel about a role', line: 'Internships and projects in UI/UX design or iOS development.', photo: 'img/work/hora-presenter.webp', alt: 'Hora’s presenter screens: identity, test mic and mic on', pos: '58% 50%' },
 });
 
 // ---------------------------------------------------------------- Work
@@ -365,7 +364,7 @@ page({
       <div class="panel frame--fill span-6 start-7" data-visual><div class="dg" data-diagram><script type="application/json">{"layout":"lanes","alt":"A group conversation goes into SepFormer, which splits it into three voices; ECAPA picks the enrolled one.","curve":"curve","input":{"label":"Mix","icon":"ui:mic","meta":"3 voices"},"core":{"label":"SepFormer","icon":"ui:cpu"},"lanes":[{"label":"A","icon":"ui:audio-lines","meta":"kept"},{"label":"B","icon":"ui:audio-lines","meta":"cut"},{"label":"C","icon":"ui:audio-lines","meta":"cut"}],"output":{"label":"Match","icon":"ui:headphones","done":true}}</script></div></div>
     </div></div>
   </section>`,
-  close: { h2: 'Email Samuel about a project', line: 'Happy to walk you through any of these cases on a call.', photo: 'assets/img/photo-m28989985-1200.webp', alt: 'A hand holding a small white cup under a bottomless portafilter as espresso runs', pos: '62% 62%' },
+  close: { h2: 'Email Samuel about a project', line: 'Happy to walk you through any of these cases on a call.', photo: 'img/work/recipe-system.webp', alt: 'The recipe app’s recipe card, ingredient list and step card', pos: '62% 62%' },
 });
 
 // ---------------------------------------------------------------- Hora
@@ -445,7 +444,7 @@ page({
       <div class="frame frame--photo fill">${img('img/work/hora-prototype.webp', 'The revised Hora visitor prototype, every screen and the links between them')}</div>
     </div>
   </section>`,
-  close: { h2: 'Email Samuel about Hora', line: 'I can demo the flow and talk through the UWB research.', photo: 'assets/img/photo-m147143894-1200.webp', alt: 'A steel sample trier pulled from a coffee roaster drum, holding pale green beans mid-roast' },
+  close: { h2: 'Email Samuel about Hora', line: 'I can demo the flow and talk through the UWB research.', photo: 'img/work/hora-gestures.webp', alt: 'Hora’s gesture and audio output screens' },
 });
 
 // ---------------------------------------------------------------- Feelo
@@ -505,7 +504,7 @@ page({
       <div class="frame frame--photo frame--fill span-6 start-7">${img('img/work/feelo-stickers.webp', 'Feelo sticker collection page with a 3 by 2 grid of stickers')}</div>
     </div></div>
   </section>`,
-  close: { h2: 'Email Samuel about Feelo', line: 'I’d gladly show the sticker page code and the research boards.', photo: 'assets/img/photo-m28989985-1200.webp', alt: 'A hand holding a small white cup under a bottomless portafilter as espresso runs', pos: '62% 62%' },
+  close: { h2: 'Email Samuel about Feelo', line: 'I’d gladly show the sticker page code and the research boards.', photo: 'img/work/feelo-card.webp', alt: 'Feelo’s home screen on an iPad', pos: '62% 62%' },
 });
 
 // ---------------------------------------------------------------- Experience
@@ -513,7 +512,7 @@ page({
   file: 'experience.html',
   title: 'Experience: Samuel Winoto at Apple Developer Academy and BINUS',
   desc: 'Samuel Winoto’s experience: Apple Developer Academy @BINUS intern in 2026, HIMTI and BNCC at BINUS University, and a computer science degree in AI.',
-  plan: `type: service. deal: hero split (coffee stand-in), nav nav-split, close close-photo, footer footer-dark, rhythm space,
+  plan: `type: service. deal: hero split, nav nav-split, close close-photo, footer footer-dark, rhythm space,
      buttons block, mark stack.`,
   body: `${splitHero({
     h1: 'Experience at Apple Developer Academy',
@@ -549,10 +548,10 @@ page({
         </ul>
         <p class="t-small muted">Bahasa Indonesia is my first language; I work in English.</p>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="assets/img/photo-m147143894-1200.webp" alt="A steel sample trier pulled from a coffee roaster drum, holding pale green beans mid-roast" loading="lazy" data-source="library-057" data-subject="roast"></div>
+      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/samuel-winoto.webp" alt="Portrait of Samuel Winoto" loading="lazy" data-source="client" data-subject="portrait"></div>
     </div></div>
   </section>`,
-  close: { h2: 'Email Samuel about an internship', line: 'Design, iOS or both. The CV has the full list.', photo: 'assets/img/photo-m187311853-1200.webp', alt: "A barista's hands tamping ground coffee in a portafilter beside an espresso machine", pos: '58% 50%' },
+  close: { h2: 'Email Samuel about an internship', line: 'Design, iOS or both. The CV has the full list.', photo: 'img/work/hora-research.webp', alt: 'Hora’s visitor prototype laid out as a flow in Figma' },
 });
 
 // ---------------------------------------------------------------- Contact
@@ -560,7 +559,7 @@ page({
   file: 'contact.html',
   title: 'Contact Samuel Winoto: email, LinkedIn, GitHub and CV',
   desc: 'Reach Samuel Winoto, UI/UX designer and iOS developer in Tangerang, by email or LinkedIn, see his code on GitHub, or download his CV.',
-  plan: `type: service. deal: hero split (coffee stand-in; the dealt film hero was dealt again: no film), nav nav-split,
+  plan: `type: service. deal: hero split, nav nav-split,
      close close-photo, footer footer-dark, rhythm space, buttons block, mark stack.`,
   css: `.contact-rows .rows__name { display: flex; align-items: center; gap: var(--s-4); }
 .contact-rows img { width: 32px; height: 32px; }`,
@@ -568,7 +567,7 @@ page({
     h1: 'Contact Samuel about design or iOS work',
     lead: 'Email reaches me fastest. My code is on GitHub, my history on LinkedIn, and the one-page CV has the rest.',
     secondary: [CV, 'Download my CV'],
-    media: 'assets/img/photo-m28989985-1200.webp', alt: 'A hand holding a small white cup under a bottomless portafilter as espresso runs', pos: '62% 62%',
+    media: 'img/work/feelo-hero.webp', alt: 'Feelo’s story home screen on an iPad', pos: '50% 50%',
   })}
 
   <section class="section" id="links" aria-labelledby="links-h">
@@ -585,7 +584,7 @@ page({
       <div class="frame frame--photo frame--fill span-6 start-7">${img('img/samuel-winoto.webp', 'Samuel Winoto in a light blue shirt and glasses', 'style="object-position: 50% 30%"')}</div>
     </div></div>
   </section>`,
-  close: { h2: 'Email Samuel today', line: 'Tell me about the role or project and when you need someone.', photo: 'assets/img/photo-m147143894-1200.webp', alt: 'A steel sample trier pulled from a coffee roaster drum, holding pale green beans mid-roast' },
+  close: { h2: 'Email Samuel today', line: 'Tell me about the role or project and when you need someone.', photo: 'img/work/hora-card.webp', alt: 'Hora’s Focus Hearing and Hearing Everyone screens on iPhone' },
 });
 
 console.log('pages written');
