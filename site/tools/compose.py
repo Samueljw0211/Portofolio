@@ -81,7 +81,7 @@ save(row(['hora-gestures', 'hora-switch-output'], (1200, 900), 340, 80, 64), 'ho
 save(fit_on(load('hora-prototype-visitor'), (1200, 900), 48, radius=16), 'hora-research')
 for nm in ['hora-permissions', 'hora-airpods', 'hora-hearing-everyone', 'hora-focus-hearing']:
     p = load(nm)
-    p = p.resize((600, round(p.size[1] * 600 / p.size[0])), Image.LANCZOS)
+    p = p.resize((480, round(p.size[1] * 480 / p.size[0])), Image.LANCZOS)
     save(p, nm)
 
 # Feelo

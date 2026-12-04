@@ -1,6 +1,25 @@
 // Builds the static pages of samuel-winoto-portfolio from one shared shell.
 // node gen.mjs  -> writes index.html, work.html, experience.html, contact.html, hora.html, feelo.html
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
+const DIMS = JSON.parse(readFileSync(new URL('img/dims.json', import.meta.url)));
+// every site picture gets its size (no layout shift), a 600px copy for small slots, and lazy loading unless it is the hero
+function sizeImgs(html) {
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    const src = (tag.match(/ src="(img\/[^"]+\.webp)"/) || [])[1];
+    if (/photo-m28989985-1200\.webp/.test(tag) && !/ width=/.test(tag)) return tag.replace('<img', '<img width="1200" height="858"');
+    if (!src || !DIMS[src] || / srcset=/.test(tag)) return tag;
+    const [w, h, small] = DIMS[src];
+    let add = ` width="${w}" height="${h}"`;
+    if (!/ width=/.test(tag)) tag = tag.replace('<img', '<img' + add);
+    if (small) {
+      const sizes = tag.includes('frame__img') && /data-slot="card"/.test(tag) ? '300px' : '(max-width: 1023px) 92vw, 50vw';
+      const sz = small === 300 ? '(max-width: 639px) 45vw, 236px' : sizes;
+      tag = tag.replace(' src=', ` srcset="${src.replace(/\.webp$/, `-${small}.webp`)} ${small}w, ${src} ${w}w" sizes="${sz}" src=`);
+    }
+    if (!/ loading=| fetchpriority=/.test(tag)) tag = tag.replace('<img', '<img loading="lazy" decoding="async"');
+    return tag;
+  });
+}
 
 const EMAIL = 'mailto:samueljw.02@gmail.com?subject=Hello%20Samuel';
 const MAIN = 'Email Samuel';
@@ -79,10 +98,10 @@ function nav(current) {
       return `<div class="nav__item">
         <a class="nav__link" href="work.html"${cur}>Work ${CHEV}</a>
         <div class="nav__menu"><div class="wrap grid">
-          <a class="menu-card span-3" href="hora.html"><div class="panel"><img class="frame__img" src="img/work/hora-card.webp" alt="Hora's Focus Hearing screen on an iPhone" loading="lazy"></div><span class="t-card">Hora</span><span class="t-small muted">Expo audio in your AirPods</span></a>
-          <a class="menu-card span-3" href="feelo.html"><div class="panel"><img class="frame__img" src="img/work/feelo-card.webp" alt="Feelo's home screen on an iPad" loading="lazy"></div><span class="t-card">Feelo</span><span class="t-small muted">Emotions for kids, on iPad</span></a>
-          <a class="menu-card span-3" href="work.html#recipe"><div class="panel"><img class="frame__img" src="img/work/recipe-card.webp" alt="The bread baking recipe app's home screen" loading="lazy"></div><span class="t-card">Recipe app</span><span class="t-small muted">A baking design system</span></a>
-          <a class="menu-card span-3" href="work.html#tse"><div class="panel"><img class="frame__img" src="img/work/tse-card.webp" alt="A chart of separation quality for the speaker extraction models" loading="lazy"></div><span class="t-card">Speaker extraction</span><span class="t-small muted">Hear one voice in a crowd</span></a>
+          <a class="menu-card span-3" href="hora.html"><div class="panel"><img data-slot="card" class="frame__img" src="img/work/hora-card.webp" alt="Hora's Focus Hearing screen on an iPhone" loading="lazy"></div><span class="t-card">Hora</span><span class="t-small muted">Expo audio in your AirPods</span></a>
+          <a class="menu-card span-3" href="feelo.html"><div class="panel"><img data-slot="card" class="frame__img" src="img/work/feelo-card.webp" alt="Feelo's home screen on an iPad" loading="lazy"></div><span class="t-card">Feelo</span><span class="t-small muted">Emotions for kids, on iPad</span></a>
+          <a class="menu-card span-3" href="work.html#recipe"><div class="panel"><img data-slot="card" class="frame__img" src="img/work/recipe-card.webp" alt="The bread baking recipe app's home screen" loading="lazy"></div><span class="t-card">Recipe app</span><span class="t-small muted">A baking design system</span></a>
+          <a class="menu-card span-3" href="work.html#tse"><div class="panel"><img data-slot="card" class="frame__img" src="img/work/tse-card.webp" alt="A chart of separation quality for the speaker extraction models" loading="lazy"></div><span class="t-card">Speaker extraction</span><span class="t-small muted">Hear one voice in a crowd</span></a>
         </div></div>
       </div>`;
     }
@@ -170,7 +189,7 @@ ${scripts(diagram)}
 </body>
 </html>
 `;
-  writeFileSync(new URL(file, import.meta.url), html);
+  writeFileSync(new URL(file, import.meta.url), sizeImgs(html));
 }
 
 const ICON = (name, label) => `<img class="tool__icon" src="assets/icons/${name}.svg" alt="" width="40" height="40"><span class="tool__name">${label}</span>`;
@@ -557,10 +576,10 @@ page({
       <div class="span-6">
         <div class="section-head"><h2 id="links-h">Four ways to reach me</h2><p>Based in Tangerang, Indonesia. I write in English or Bahasa Indonesia.</p></div>
         <ul class="rows contact-rows">
-          <li><a class="rows__name" href="${EMAIL}"><img src="assets/icons/gmail.svg" alt="">Email</a><p>For roles, projects and questions about a case.</p></li>
-          <li><a class="rows__name" href="${LINKEDIN}" rel="noopener"><img src="assets/icons/linkedin.svg" alt="">LinkedIn</a><p>My experience and the people I’ve worked with.</p></li>
-          <li><a class="rows__name" href="${GITHUB}" rel="noopener"><img src="assets/icons/github.svg" alt="">GitHub</a><p>Swift, Python and the code behind my projects.</p></li>
-          <li><a class="rows__name" href="${CV}" download><img src="assets/icons/pdf.svg" alt="">CV</a><p>One page, as a PDF.</p></li>
+          <li><a class="rows__name" href="${EMAIL}"><img src="assets/icons/gmail.svg" alt="" width="24" height="24" loading="lazy">Email</a><p>For roles, projects and questions about a case.</p></li>
+          <li><a class="rows__name" href="${LINKEDIN}" rel="noopener"><img src="assets/icons/linkedin.svg" alt="" width="24" height="24" loading="lazy">LinkedIn</a><p>My experience and the people I’ve worked with.</p></li>
+          <li><a class="rows__name" href="${GITHUB}" rel="noopener"><img src="assets/icons/github.svg" alt="" width="24" height="24" loading="lazy">GitHub</a><p>Swift, Python and the code behind my projects.</p></li>
+          <li><a class="rows__name" href="${CV}" download><img src="assets/icons/pdf.svg" alt="" width="24" height="24" loading="lazy">CV</a><p>One page, as a PDF.</p></li>
         </ul>
       </div>
       <div class="frame frame--photo frame--fill span-6 start-7">${img('img/samuel-winoto.webp', 'Samuel Winoto in a light blue shirt and glasses', 'style="object-position: 50% 30%"')}</div>
